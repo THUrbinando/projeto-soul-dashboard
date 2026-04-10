@@ -1,4 +1,5 @@
 import { Check, Star } from "lucide-react"
+import { useNavigate } from "react-router-dom"
 
 const plans = [
   {
@@ -57,6 +58,12 @@ const plans = [
 ]
 
 export function PricingSection() {
+  const navigate = useNavigate()
+
+  const handlePlanClick = (slug) => {
+    navigate(`/checkout?plano=${slug}`)
+  }
+
   return (
     <section className="pricing-section">
       <div className="container">
@@ -96,7 +103,7 @@ export function PricingSection() {
               <div className="plan-price">
                 <span className="price-currency">R$</span>
                 <span className="price-value">{plan.price}</span>
-                <span className="price-period">/mês</span>
+                <span className="price-period">/mes</span>
               </div>
 
               <ul className="plan-features">
@@ -108,7 +115,10 @@ export function PricingSection() {
                 ))}
               </ul>
 
-              <button className={`plan-cta ${plan.popular ? "plan-cta--popular" : ""}`}>
+              <button 
+                className={`plan-cta ${plan.popular ? "plan-cta--popular" : ""}`}
+                onClick={() => handlePlanClick(plan.slug)}
+              >
                 {plan.cta}
               </button>
             </div>

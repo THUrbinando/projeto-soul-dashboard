@@ -1,8 +1,10 @@
 import { useState } from "react"
+import { useNavigate } from "react-router-dom"
 import { ArrowRight, Clock, BarChart3, Truck, Users, Monitor } from "lucide-react"
 
 export function HeroSection() {
   const [imageError, setImageError] = useState(false)
+  const navigate = useNavigate()
   
   const scrollToPlanos = (e) => {
     e.preventDefault()
@@ -10,6 +12,11 @@ export function HeroSection() {
     if (element) {
       element.scrollIntoView({ behavior: 'smooth', block: 'start' })
     }
+  }
+
+  const handleExperimentar = (e) => {
+    e.preventDefault()
+    navigate('/checkout?plano=essencial')
   }
 
   return (
@@ -37,12 +44,12 @@ export function HeroSection() {
             </p>
 
             <div className="hero-actions">
-              <a href="#planos" className="btn-primary" onClick={scrollToPlanos}>
+              <button className="btn-primary" onClick={handleExperimentar}>
                 Experimente Gratis
                 <ArrowRight className="ml-2 h-4 w-4" />
-              </a>
-              <button className="btn-outline">
-                Ver Demonstracao
+              </button>
+              <button className="btn-outline" onClick={scrollToPlanos}>
+                Ver Planos
               </button>
             </div>
 

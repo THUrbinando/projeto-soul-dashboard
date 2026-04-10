@@ -5,11 +5,13 @@ const projects = [
     type: "Web Application",
     name: "TitanPower Academia",
     description: "Sistema completo para gestao de academias com controle de alunos, planos e treinos.",
+    link: null,
   },
   {
     type: "E-commerce",
     name: "TechForge E-commerce",
     description: "Plataforma de e-commerce robusta com gestao de produtos, pedidos e pagamentos.",
+    link: "https://github.com/Mxthxzy000/techforge-ecommerce",
   },
 ]
 
@@ -29,15 +31,19 @@ export function PortfolioSection() {
 
         <div className="portfolio-grid">
           {projects.map((project) => (
-            <div
+            <a
               key={project.name}
-              className="portfolio-card"
+              href={project.link || "#"}
+              target={project.link ? "_blank" : undefined}
+              rel={project.link ? "noopener noreferrer" : undefined}
+              className={`portfolio-card ${project.link ? "portfolio-card--clickable" : ""}`}
+              onClick={project.link ? undefined : (e) => e.preventDefault()}
             >
               <div className="portfolio-card-header">
                 <span className="portfolio-type">
                   {project.type}
                 </span>
-                <ExternalLink className="portfolio-link-icon h-5 w-5" />
+                {project.link && <ExternalLink className="portfolio-link-icon h-5 w-5" />}
               </div>
               <h3 className="portfolio-name">
                 {project.name}
@@ -45,7 +51,12 @@ export function PortfolioSection() {
               <p className="portfolio-desc">
                 {project.description}
               </p>
-            </div>
+              {project.link && (
+                <div className="portfolio-link-text">
+                  Ver no GitHub
+                </div>
+              )}
+            </a>
           ))}
         </div>
       </div>

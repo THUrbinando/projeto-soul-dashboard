@@ -1,26 +1,32 @@
+import { Github } from "lucide-react"
+
 const team = [
   {
     name: "Luiz Paulo",
     role: "Full Stack Developer",
     initials: "LP",
+    github: "https://github.com/luixppereira",
     image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop&crop=face"
   },
   {
     name: "Matheus Quirino",
     role: "Backend Developer",
     initials: "MQ",
+    github: "https://github.com/Mxthxzy000",
     image: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=200&h=200&fit=crop&crop=face"
   },
   {
     name: "Otavio Goncalez",
     role: "Frontend Developer",
     initials: "OG",
+    github: "https://github.com/OGoncalez",
     image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200&h=200&fit=crop&crop=face"
   },
   {
     name: "Arthur Andrade",
     role: "UI/UX Designer",
     initials: "AA",
+    github: "https://github.com/THUrbinando",
     image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&h=200&fit=crop&crop=face"
   },
 ]
@@ -46,8 +52,11 @@ export function TeamSection() {
 
         <div className="team-grid">
           {team.map((member) => (
-            <div
+            <a
               key={member.name}
+              href={member.github}
+              target="_blank"
+              rel="noopener noreferrer"
               className="team-card"
             >
               <div className="team-avatar">
@@ -59,7 +68,11 @@ export function TeamSection() {
               </div>
               <h3 className="team-name">{member.name}</h3>
               <p className="team-role">{member.role}</p>
-            </div>
+              <div className="team-github">
+                <Github className="h-4 w-4" />
+                <span>Ver GitHub</span>
+              </div>
+            </a>
           ))}
         </div>
       </div>
